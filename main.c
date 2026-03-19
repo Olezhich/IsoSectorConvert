@@ -13,9 +13,9 @@ int main(int argc,char* argv[])
     DVD_SEC dvd;
     int n = 0;
 
-    while(n = read(0, &dvd, 2064)) {
-        if(n = -1){
-            fprintf(stderr, "File reading error")
+    while((n = read(0, &dvd, 2064))) {
+        if(n == -1){
+            fprintf(stderr, "File reading error");
         }else{
             write(1, dvd.data, 2048);
         }
